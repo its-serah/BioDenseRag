@@ -1,0 +1,33 @@
+# Knowledge Retrieval Configuration
+
+embedding:
+  model: "emilyalsentzer/Bio_ClinicalBERT"  # BioClinicalBERT
+  batch_size: 32
+  max_length: 512
+  device: "cuda"  # or "cpu"
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.5
+  similarity_metric: "cosine"  # Options: "cosine", "euclidean"
+  use_faiss: true
+  faiss_index_type: "IndexFlatIP"  # Inner product for cosine
+
+pubmed:
+  email: "your-email@example.com"  # Required for NCBI E-utilities
+  max_results: 10
+  retmode: "xml"
+  db: "pubmed"
+  cache_dir: "cache/pubmed"
+
+umls:
+  api_key: null  # Set via environment variable UMLS_API_KEY
+  version: "current"
+  search_type: "exact"  # Options: "exact", "approximate"
+  cache_dir: "cache/umls"
+
+query_formulation:
+  include_sensor_type: true
+  include_values: true
+  include_context: true
+  template: "{sensor_type} {values} {physiological_context}"
